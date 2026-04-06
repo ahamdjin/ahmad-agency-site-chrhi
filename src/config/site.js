@@ -1,15 +1,17 @@
 export function constructMetadata({
-  title = "Abdullah Agency ",
-  description = "Abdullah Agency is an open-source website.",
+  title = "Ahmad Agency",
+  description = "Growth systems for aesthetic and elective clinics.",
   image = "/agency.PNG",
   icons = "/favicon.ico",
   noIndex = false,
 }) {
+  const resolvedTitle =
+    typeof title === "string" ? title : title?.default ?? "Ahmad Agency";
   return {
     title,
     description,
     openGraph: {
-      title,
+      title: resolvedTitle,
       description,
       images: [
         {
@@ -19,14 +21,14 @@ export function constructMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: resolvedTitle,
       description,
       images: [image],
-      creator: "@KING_IN_JUNGLE",
+      creator: "@ahmadagency",
     },
     icons,
-    metadataBase: new URL("https://agency-website-abdullah.vercel.app/"),
-    themeColor: "#FFF",
+    metadataBase: new URL("https://ahmadagency.com"),
+    themeColor: "#F7F3EE",
     ...(noIndex && {
       robots: {
         index: false,

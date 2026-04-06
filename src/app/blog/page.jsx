@@ -3,10 +3,10 @@ import PageIntro from "@/components/PageIntro";
 const BlogPage = () => {
   return (
     <>
-      <PageIntro eyebrow="Blog" title="The latest articles and news">
+      <PageIntro eyebrow="Insights" title="Clinic growth notes">
         <p>
-          Stay up-to-date with the latest industry news as our marketing teams
-          finds new ways to re-purpose old CSS tricks articles.
+          Short, practical guidance on conversion, local visibility, and
+          follow-up systems for premium clinics.
         </p>
       </PageIntro>
     </>

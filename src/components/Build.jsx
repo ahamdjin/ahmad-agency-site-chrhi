@@ -5,34 +5,27 @@ import Blockquote from "./Blockquote";
 
 const Build = () => {
   return (
-    <Section title="Build" image={{ src: imageLaptop, shape: 2 }}>
-      <div className="space-y-6 text-base text-neutral-600">
+    <Section title="Implement" image={{ src: imageLaptop, shape: 2 }}>
+      <div className="space-y-6 text-base text-[var(--color-muted)]">
         <p>
-          Based off of the discovery phase, we develop a comprehensive roadmap
-          for each product and start working towards delivery. The roadmap is an
-          intricately tangled mess of technical nonsense designed to drag the
-          project out as long as possible.
+          We ship the foundations first: a premium website, clean treatment
+          pages, and the conversion flow your front desk actually wants.
         </p>
         <p>
-          Each client is assigned a key account manager to keep lines of
-          communication open and obscure the actual progress of the project.
-          They act as a buffer between the client’s incessant nagging and the
-          development team who are hard at work scouring open source projects
-          for code to re-purpose.
+          Then we layer the systems: AI-assisted follow-up, review flows, and
+          local visibility improvements that compound over time.
         </p>
         <p>
-          Our account managers are trained to only reply to client emails after
-          9pm, several days after the initial email. This reinforces the general
-          aura that we are very busy and dissuades clients from asking for
-          changes.
+          Everything stays clinic-safe with clear guardrails, so your brand
+          feels premium and your team stays in control.
         </p>
       </div>
       <Blockquote
-        author={{ name: "Debra Fiscal", role: "CEO of Unseal" }}
+        author={{ name: "Clinic Manager", role: "Med Spa" }}
         className="mt-12"
       >
-        Studio_clone were so regular with their progress updates we almost began
-        to think they were automated!
+        The site finally matches the level of the clinic. And the follow-up
+        feels like a real system, not staff scrambling.
       </Blockquote>
     </Section>
   );

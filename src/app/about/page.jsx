@@ -8,31 +8,28 @@ import React from "react";
 const AboutPage = () => {
   return (
     <>
-      <PageIntro eyebrow="About us" title="Our strength is collaboration">
+      <PageIntro eyebrow="About" title="Clinic-first growth systems">
         <p>
-          We believe that our strength lies in our collaborative approach, which
-          puts our clients at the center of everything we do.
+          We help premium clinics win trust and bookings with a calmer brand,
+          tighter conversion, and AI-assisted operations.
         </p>
         <div className="mt-10 max-w-2xl space-y-6 text-base">
           <p>
-            Studio was started by three friends who noticed that developer
-            studios were charging clients double what an in-house team would
-            cost. Since the beginning, we have been committed to doing things
-            differently by charging triple instead.
+            Ahmad Agency focuses on elective and aesthetic practices where
+            first impression and follow-up speed directly influence booked
+            consultations.
           </p>
           <p>
-            At Studio, we’re more than just colleagues — we’re a family. This
-            means we pay very little and expect people to work late. We want our
-            employees to bring their whole selves to work. In return, we just
-            ask that they keep themselves there until at least 6:30pm.
+            Our work stays clinic-friendly: premium visuals, patient-safe copy,
+            and systems that support your staff instead of replacing them.
           </p>
         </div>
       </PageIntro>
       <Container className="mt-16">
         <StatList>
-          <StatListItem value="35" label="Underpaid employees" />
-          <StatListItem value="52" label="Placated clients" />
-          <StatListItem value="$25M" label="Invoices billed" />
+          <StatListItem value="1 niche" label="Aesthetic and cosmetic clinics" />
+          <StatListItem value="5 systems" label="Website, follow-up, SEO, reviews, content" />
+          <StatListItem value="Clinic-safe" label="Premium tone, zero hype" />
         </StatList>
       </Container>
       <Cultures />

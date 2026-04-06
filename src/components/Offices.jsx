@@ -5,10 +5,10 @@ function Office({ name, children, invert = false }) {
     <address
       className={clsx(
         "text-sm not-italic",
-        invert ? "text-neutral-300" : "text-neutral-600"
+        invert ? "text-neutral-300" : "text-[var(--color-muted)]"
       )}
     >
-      <strong className={invert ? "text-white" : "text-neutral-950"}>
+      <strong className={invert ? "text-white" : "text-[var(--color-text)]"}>
         {name}
       </strong>
       <br />
@@ -21,17 +21,17 @@ const Offices = ({ invert = false, ...props }) => {
   return (
     <ul role="list" {...props}>
       <li>
-        <Office name="U.S.A" invert={invert}>
-          on bay mark
+        <Office name="Remote" invert={invert}>
+          Serving North America
           <br />
-          Newtown city of Las Vegas
+          By appointment only
         </Office>
       </li>
       <li>
-        <Office name="London" invert={invert}>
-          13 long Street
+        <Office name="Pakistan" invert={invert}>
+          Karachi
           <br />
-          Downtown, Allyway
+          Studio hours: Mon to Fri
         </Office>
       </li>
     </ul>

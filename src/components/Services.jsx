@@ -11,12 +11,13 @@ const Services = () => {
     <>
       <SectionIntro
         eyebrow="Services"
-        title="We help you identify, explore and respond to new opportunities."
+        title="Everything a premium clinic needs to turn interest into bookings."
         className="mt-24 sm:mt-32 lg:mt-40"
       >
         <p>
-          As long as those opportunities involve giving us money to re-purpose
-          old projects — we can come up with an endless number of those.
+          We focus on the full chain: first impression, speed-to-lead, and
+          local trust. The tech is only useful if it produces booked
+          consultations.
         </p>
       </SectionIntro>
       <Container className="mt-16">
@@ -32,24 +33,21 @@ const Services = () => {
           </div>
           {/* List item */}
           <List className="mt-16 lg:mt-0 lg:w-1/2 lg:min-w-[33rem] lg:pl-4">
-            <ListItem title="Web development">
-              We specialise in crafting beautiful, high quality marketing pages.
-              The rest of the website will be a shell that uses lorem ipsum
-              everywhere.
+            <ListItem title="Clinic website + conversion">
+              Treatment pages built for local search and patient trust, with a
+              booking flow designed to turn visits into consultations.
             </ListItem>
-            <ListItem title="Application development">
-              We have a team of skilled developers who are experts in the latest
-              app frameworks, like Angular 1 and Google Web Toolkit.
+            <ListItem title="AI follow-up + lead routing">
+              Instant, clinic-safe replies with clear guardrails. Qualified
+              leads get routed to your front desk instead of getting lost.
             </ListItem>
-            <ListItem title="E-commerce">
-              We are at the forefront of modern e-commerce development. Which
-              mainly means adding your logo to the Shopify store template we’ve
-              used for the past six years.
+            <ListItem title="GBP + local SEO">
+              Reviews, listings, and on-page structure that lift visibility
+              where patients actually search.
             </ListItem>
-            <ListItem title="Custom content management">
-              At Studio we understand the importance of having a robust and
-              customised CMS. That’s why we run all of our client projects out
-              of a single, enormous Joomla instance.
+            <ListItem title="Reputation + content systems">
+              Review requests, follow-ups, and content pipelines that stay
+              premium and consistent without draining your staff.
             </ListItem>
           </List>
         </div>

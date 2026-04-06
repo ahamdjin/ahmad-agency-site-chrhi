@@ -5,51 +5,36 @@ import List, { ListItem } from "./List";
 
 const Deliver = () => {
   return (
-    <Section title="Deliver" image={{ src: imageMeeting, shape: 1 }}>
-      <div className="space-y-6 text-base text-neutral-600">
+    <Section title="Optimize" image={{ src: imageMeeting, shape: 1 }}>
+      <div className="space-y-6 text-base text-[var(--color-muted)]">
         <p>
-          About halfway through the Build phase, we push each project out by 6
-          weeks due to a change in{" "}
-          <strong className="font-semibold text-neutral-950">
-            requirements
-          </strong>
-          . This allows us to increase the budget a final time before launch.
+          Launch is the starting line. We monitor what patients do, what staff
+          sees, and where conversions drop.
         </p>
         <p>
-          Despite largely using pre-built components, most of the{" "}
-          <strong className="font-semibold text-neutral-950">progress</strong>{" "}
-          on each project takes place in the final 24 hours. The development
-          time allocated to each client is actually spent making augmented
-          reality demos that go viral on Twitter.
+          Then we tighten the system: refine offers, improve pages, and adjust
+          follow-up scripts until bookings feel consistent.
         </p>
         <p>
-          We ensure that the main pages of the site are{" "}
-          <strong className="font-semibold text-neutral-950">
-            fully functional
-          </strong>{" "}
-          at launch — the auxiliary pages will, of course, be lorem ipusm shells
-          which get updated as part of our exorbitant{" "}
-          <strong className="font-semibold text-neutral-950">
-            maintenance
-          </strong>{" "}
-          retainer.
+          You end up with a clinic-ready growth engine: premium brand, cleaner
+          reputation, and a front desk that is not buried in missed leads.
         </p>
       </div>
-      <h3 className="mt-12 font-display text-base font-semibold text-neutral-950">
+      <h3 className="mt-12 font-display text-base font-semibold text-[var(--color-text)]">
         Included in this phase
       </h3>
       <List>
-        <ListItem title="Testing">
-          Our projects always have 100% test coverage, which would be impressive
-          if our tests weren’t as porous as a sieve.
+        <ListItem title="Tracking + reporting">
+          Simple reporting that connects actions to outcomes: lead volume,
+          response time, and conversion.
         </ListItem>
-        <ListItem title="Infrastructure">
-          To ensure reliability we only use the best Digital Ocean droplets that
-          $4 a month can buy.
+        <ListItem title="Iteration">
+          Landing page, offer, and follow-up improvements that compound instead
+          of random redesigns.
         </ListItem>
-        <ListItem title="Support">
-          Because we hold the API keys for every critical service your business
-          uses, you can expect a lifetime of support, and invoices, from us.
+        <ListItem title="Support + hand-off">
+          Clear hand-off for your front desk and a system that stays stable as
+          your clinic grows.
         </ListItem>
       </List>
     </Section>

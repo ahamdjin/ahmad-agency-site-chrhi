@@ -1,5 +1,23 @@
 @tailwind base;
 
+/* Brand tokens (source of truth lives in `projects/Ahmad Agency/brand-board.md`). */
+:root {
+  --color-canvas: #f7f3ee;
+  --color-surface: #fcfaf7;
+  --color-surface-strong: #ffffff;
+  --color-text: #16171b;
+  --color-muted: #626875;
+  --color-border: #ded7cf;
+  --color-accent: #2e5c55;
+  --color-accent-soft: #e1ece8;
+  --color-warm: #c5a08b;
+  --color-warm-soft: #f0e3d9;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+}
+
 @font-face {
   font-family: "Mona Sans";
   font-weight: 200 900;

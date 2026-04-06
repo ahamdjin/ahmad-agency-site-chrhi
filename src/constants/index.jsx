@@ -2,28 +2,20 @@ import { SocialMediaProfiles } from "@/components/SocialMedia";
 
 export const navigation = [
   {
-    title: "Work",
+    title: "Explore",
     links: [
-      { title: "AH MANA3RAF", href: "/work/amazonclone" },
-      { title: "AH MANA3RAF", href: "/work/bazar" },
-      { title: "AH MANA3RAF", href: "/work/blog101" },
-      {
-        title: (
-          <>
-            See all <span aria-hidden="true">&rarr;</span>
-          </>
-        ),
-        href: "/work",
-      },
+      { title: "Systems", href: "/process" },
+      { title: "Results", href: "/work" },
+      { title: "About", href: "/about" },
+      { title: "Contact", href: "/contact" },
     ],
   },
   {
-    title: "Company",
+    title: "Focus",
     links: [
-      { title: "About", href: "/about" },
-      { title: "Process", href: "/process" },
-      { title: "Blog", href: "/blog" },
-      { title: "Contact us", href: "/contact" },
+      { title: "Med spas", href: "/process" },
+      { title: "Cosmetic dentistry", href: "/process" },
+      { title: "Dermatology", href: "/process" },
     ],
   },
   {

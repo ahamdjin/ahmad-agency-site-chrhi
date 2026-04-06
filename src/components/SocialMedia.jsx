@@ -1,33 +1,22 @@
 import Link from "next/link";
 import clsx from "clsx";
-import {
-  BsFacebook,
-  BsTwitter,
-  BsGithub,
-  BsYoutube,
-  BsLinkedin,
-} from "react-icons/bs";
+import { BsFacebook, BsTwitter, BsYoutube, BsLinkedin } from "react-icons/bs";
 
 export const SocialMediaProfiles = [
   {
-    title: "Youtube",
-    href: "https://www.youtube.com/watch?v=eAswnbWptBM",
+    title: "YouTube",
+    href: "https://www.youtube.com/",
     icon: BsYoutube,
   },
-  { title: "GitHub", href: "https://github.com/chrhi", icon: BsGithub },
+  { title: "LinkedIn", href: "https://www.linkedin.com/", icon: BsLinkedin },
   {
     title: "Facebook",
-    href: "https://www.facebook.com/profile.php?id=100010070348939",
+    href: "https://www.facebook.com/",
     icon: BsFacebook,
   },
   {
-    title: "linkedin",
-    href: "https://www.linkedin.com/in/chehri-abdellah-4a8858267/",
-    icon: BsLinkedin,
-  },
-  {
-    title: "Twitter",
-    href: "https://twitter.com/KING_IN_JUNGLE",
+    title: "X",
+    href: "https://x.com/",
     icon: BsTwitter,
   },
 ];

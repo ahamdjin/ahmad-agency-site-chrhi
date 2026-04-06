@@ -5,13 +5,12 @@ const WorkPage = () => {
   return (
     <>
       <PageIntro
-        eyebrow="Our work"
-        title="Proven solutions for real-world problems."
+        eyebrow="Results"
+        title="Proof the system works."
       >
         <p>
-          We believe in efficiency and maximizing our resources to provide the
-          best value to our clients. The primary way we do that is by re-using
-          the same five projects we’ve been developing for the past decade.
+          We focus on outcomes clinics care about: booked consultations, local
+          trust, and a premium first impression.
         </p>
       </PageIntro>
     </>
