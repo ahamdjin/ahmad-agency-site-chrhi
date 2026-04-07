@@ -133,11 +133,12 @@ const RootLayoutInner = ({ children }) => {
     <MotionConfig transition={shouldReduceMotion ? { duration: 0 } : undefined}>
       <header>
         <div
-          className="absolute left-0 right-0 top-2 z-40 pt-14"
+          className="absolute left-0 right-0 top-0 z-40 pt-8"
           aria-hidden={expanded ? "true" : undefined}
           inert={expanded ? "" : undefined}
         >
           <Header
+            invert
             panelId={panelId}
             icon={HiMenuAlt4}
             toggleRef={openRef}
@@ -218,12 +219,11 @@ const RootLayoutInner = ({ children }) => {
       </header>
       <motion.div
         layout
-        style={{ borderTopLeftRadius: 40, borderTopRightRadius: 40 }}
-        className="relative flex flex-auto overflow-hidden bg-[var(--color-surface)] pt-14"
+        className="relative flex flex-auto bg-[var(--color-accent-deep)] px-1 pt-24"
       >
         <motion.div
           layout
-          className="relative isolate flex w-full flex-col pt-9"
+          className="relative isolate flex w-full flex-col overflow-hidden rounded-t-[40px] bg-[var(--color-surface)] pt-9"
         >
           <main className="w-full flex-auto">{children}</main>
           <Footer />

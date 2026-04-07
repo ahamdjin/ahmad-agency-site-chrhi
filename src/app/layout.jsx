@@ -34,7 +34,7 @@ export default function Layout({ children }) {
       className={`${instrumentSans.variable} ${newsreader.variable} h-full text-base antialiased`}
     >
       <body
-        className="flex min-h-full flex-col bg-[var(--color-canvas)] text-[var(--color-text)]"
+        className="flex min-h-full flex-col bg-[var(--color-accent-deep)] text-[var(--color-text)]"
         style={{ colorScheme: "light" }}
       >
         <RootLayout>{children}</RootLayout>
