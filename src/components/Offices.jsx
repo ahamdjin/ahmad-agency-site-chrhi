@@ -5,10 +5,18 @@ function Office({ name, children, invert = false }) {
     <address
       className={clsx(
         "text-sm not-italic",
-        invert ? "text-neutral-300" : "text-[var(--color-muted)]"
+        invert
+          ? "text-[var(--color-text-inverse-muted)]"
+          : "text-[var(--color-muted)]"
       )}
     >
-      <strong className={invert ? "text-white" : "text-[var(--color-text)]"}>
+      <strong
+        className={
+          invert
+            ? "text-[var(--color-text-inverse)]"
+            : "text-[var(--color-text)]"
+        }
+      >
         {name}
       </strong>
       <br />

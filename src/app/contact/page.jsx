@@ -2,6 +2,14 @@ import ContactDetails from "@/components/ContactDetails";
 import ContactForm from "@/components/ContactForm";
 import Container from "@/components/Container";
 import PageIntro from "@/components/PageIntro";
+import { constructMetadata } from "@/config/site";
+
+export const metadata = constructMetadata({
+  title: "Contact",
+  description:
+    "Book a strategy call with Ahmad Agency to review your website, follow-up, and local visibility system.",
+  canonical: "/contact",
+});
 
 const ContactPage = () => {
   return (

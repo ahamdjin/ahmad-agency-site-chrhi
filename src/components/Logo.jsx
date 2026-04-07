@@ -1,12 +1,17 @@
 import clsx from "clsx";
 import Link from "next/link";
 
-const Logo = ({ invert, href, className, children, ...props }) => {
+const Logo = ({
+  invert,
+  href,
+  className,
+  children,
+  ...props
+}) => {
   className = clsx(
     className,
-    "black",
     invert
-      ? "text-white hover:text-[var(--color-warm)]"
+      ? "text-[var(--color-text-inverse)] hover:text-[var(--color-warm-soft)]"
       : "text-[var(--color-text)] hover:text-[var(--color-accent)]"
   );
   const inner = <span className="relative">{children}</span>;

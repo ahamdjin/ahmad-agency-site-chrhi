@@ -4,7 +4,15 @@ import Deliver from "@/components/Deliver";
 import Discover from "@/components/Discover";
 import PageIntro from "@/components/PageIntro";
 import Values from "@/components/Values";
+import { constructMetadata } from "@/config/site";
 import React from "react";
+
+export const metadata = constructMetadata({
+  title: "Process",
+  description:
+    "How Ahmad Agency audits, installs, and improves clinic growth systems.",
+  canonical: "/process",
+});
 
 const ProcessPage = () => {
   return (

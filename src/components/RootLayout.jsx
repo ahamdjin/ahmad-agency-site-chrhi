@@ -12,6 +12,10 @@ import clsx from "clsx";
 import Offices from "./Offices";
 import SocialMedia from "./SocialMedia";
 import Footer from "./Footer";
+import {
+  primaryNavigation,
+  secondaryNavigation,
+} from "@/content/navigation";
 
 const Header = ({
   panelId,
@@ -21,11 +25,9 @@ const Header = ({
   onToggle,
   toggleRef,
 }) => {
-  // Container
   return (
     <Container>
       <div className="flex items-center justify-between">
-        {/* Logo */}
         <Link href={"/"} aria-label="Home">
           <Logo invert={invert}>Ahmad Agency</Logo>
         </Link>
@@ -41,7 +43,9 @@ const Header = ({
             aria-controls={panelId}
             className={clsx(
               "group -m-2.5 rounded-full p-2.5 transition",
-              invert ? "hover:bg-white/10" : "hover:bg-black/5"
+              invert
+                ? "hover:bg-[rgba(247,243,238,0.08)]"
+                : "hover:bg-[var(--color-accent-soft)]"
             )}
             aria-label="Toggle navigation"
           >
@@ -49,7 +53,7 @@ const Header = ({
               className={clsx(
                 "h-6 w-6",
                 invert
-                  ? "fill-white group-hover:fill-neutral-200"
+                  ? "fill-[var(--color-text-inverse)] group-hover:fill-[var(--color-warm-soft)]"
                   : "fill-[var(--color-text)] group-hover:fill-[var(--color-accent)]"
               )}
             />
@@ -59,9 +63,10 @@ const Header = ({
     </Container>
   );
 };
+
 const NavigationRow = ({ children }) => {
   return (
-    <div className="even:mt-px sm:bg-[var(--color-text)]">
+    <div className="even:mt-px">
       <Container>
         <div className="grid grid-cols-1 sm:grid-cols-2">{children}</div>
       </Container>
@@ -73,24 +78,30 @@ const NavigationItem = ({ href, children }) => {
   return (
     <Link
       href={href}
-      className="group relative isolate -mx-6 bg-[var(--color-text)] px-6 py-10 even:mt-px sm:mx-0 sm:px-0 sm:py-16 sm:odd:pr-16 sm:even:mt-0 sm:even:border-l sm:even:border-white/10 sm:even:pl-16"
+      className="group relative isolate -mx-6 border-t border-[var(--color-accent-border)] bg-[var(--color-accent-ink)] px-6 py-10 even:mt-px sm:mx-0 sm:px-0 sm:py-16 sm:odd:pr-16 sm:even:mt-0 sm:even:border-l sm:even:border-l-[var(--color-accent-border)] sm:even:pl-16"
     >
       {children}
-      <span className="absolute inset-y-0 -z-10 w-screen bg-white/5 opacity-0 transition group-odd:right-0 group-even:left-0 group-hover:opacity-100" />
+      <span className="absolute inset-y-0 -z-10 w-screen bg-[rgba(240,227,217,0.08)] opacity-0 transition group-odd:right-0 group-even:left-0 group-hover:opacity-100" />
     </Link>
   );
 };
 
 const Navigation = () => {
   return (
-    <nav className="mt-px font-display text-5xl font-medium tracking-tight text-white">
+    <nav className="mt-px font-display text-5xl font-medium tracking-tight text-[var(--color-text-inverse)]">
       <NavigationRow>
-        <NavigationItem href="/process">Systems</NavigationItem>
-        <NavigationItem href="/work">Results</NavigationItem>
+        {primaryNavigation.slice(0, 2).map((item) => (
+          <NavigationItem key={item.href} href={item.href}>
+            {item.title}
+          </NavigationItem>
+        ))}
       </NavigationRow>
       <NavigationRow>
-        <NavigationItem href="/about">About</NavigationItem>
-        <NavigationItem href="/contact">Contact</NavigationItem>
+        {primaryNavigation.slice(2).map((item) => (
+          <NavigationItem key={item.href} href={item.href}>
+            {item.title}
+          </NavigationItem>
+        ))}
       </NavigationRow>
     </nav>
   );
@@ -103,18 +114,21 @@ const RootLayoutInner = ({ children }) => {
   const closeRef = useRef();
   const navRef = useRef();
   const shouldReduceMotion = useReducedMotion();
+
   useEffect(() => {
     function onClick(event) {
       if (event.target.closest("a")?.href === window.location.href) {
         setExpanded(false);
       }
     }
+
     window.addEventListener("click", onClick);
 
     return () => {
       window.removeEventListener("click", onClick);
     };
   }, []);
+
   return (
     <MotionConfig transition={shouldReduceMotion ? { duration: 0 } : undefined}>
       <header>
@@ -123,14 +137,13 @@ const RootLayoutInner = ({ children }) => {
           aria-hidden={expanded ? "true" : undefined}
           inert={expanded ? "" : undefined}
         >
-          {/* Header */}
           <Header
             panelId={panelId}
             icon={HiMenuAlt4}
             toggleRef={openRef}
             expanded={expanded}
             onToggle={() => {
-              setExpanded((expanded) => !expanded);
+              setExpanded((current) => !current);
               window.setTimeout(() =>
                 closeRef.current?.focus({ preventScroll: true })
               );
@@ -141,12 +154,18 @@ const RootLayoutInner = ({ children }) => {
           layout
           id={panelId}
           style={{ height: expanded ? "auto" : "0.5rem" }}
-          className="relative z-50 overflow-hidden bg-[var(--color-text)] pt-2"
+          className="relative z-50 overflow-hidden bg-[var(--color-accent-deep)] pt-2"
           aria-hidden={expanded ? undefined : "true"}
           inert={expanded ? undefined : ""}
         >
-          <motion.div layout className="bg-white/10">
-            <div ref={navRef} className="bg-[var(--color-text)] pb-16 pt-14">
+          <motion.div
+            layout
+            className="bg-[linear-gradient(180deg,rgba(240,227,217,0.04),rgba(240,227,217,0.02))]"
+          >
+            <div
+              ref={navRef}
+              className="bg-[radial-gradient(1200px_680px_at_16%_0%,rgba(240,227,217,0.08),transparent_58%),radial-gradient(880px_520px_at_100%_18%,rgba(197,160,139,0.14),transparent_56%),var(--color-accent-deep)] pb-16 pt-14"
+            >
               <Header
                 invert
                 panelId={panelId}
@@ -154,20 +173,30 @@ const RootLayoutInner = ({ children }) => {
                 toggleRef={closeRef}
                 expanded={expanded}
                 onToggle={() => {
-                  setExpanded((expanded) => !expanded);
+                  setExpanded((current) => !current);
                   window.setTimeout(() =>
                     openRef.current?.focus({ preventScroll: true })
                   );
                 }}
               />
             </div>
-            {/* Navigation */}
             <Navigation />
-            <div className="relative bg-[var(--color-text)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-white/10">
+            <div className="relative bg-[rgba(247,243,238,0.04)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-[var(--color-accent-border)]">
               <Container>
-                <div className="grid grid-cols-1 gap-y-10 pb-16 pt-10 sm:grid-cols-2 sm:pt-16">
+                <div className="grid grid-cols-1 gap-y-10 pb-16 pt-10 sm:grid-cols-[0.8fr_1.2fr] sm:pt-16">
                   <div>
-                    <h2 className="font-display text-base font-semibold text-white">
+                    <div className="flex flex-wrap gap-4 text-sm text-[var(--color-text-inverse-muted)]">
+                      {secondaryNavigation.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className="rounded-full border border-[var(--color-accent-border)] px-4 py-2 hover:border-[rgba(240,227,217,0.28)] hover:text-[var(--color-text-inverse)]"
+                        >
+                          {item.title}
+                        </Link>
+                      ))}
+                    </div>
+                    <h2 className="mt-8 font-display text-base font-semibold text-[var(--color-text-inverse)]">
                       Our offices
                     </h2>
                     <Offices
@@ -175,8 +204,8 @@ const RootLayoutInner = ({ children }) => {
                       className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2"
                     />
                   </div>
-                  <div className="sm:border-l sm:border-transparent sm:pl-16">
-                    <h2 className="font-display text-base font-semibold text-white">
+                  <div className="sm:border-l sm:border-l-[var(--color-accent-border)] sm:pl-16">
+                    <h2 className="font-display text-base font-semibold text-[var(--color-text-inverse)]">
                       Follow us
                     </h2>
                     <SocialMedia className="mt-6" invert />
@@ -197,7 +226,6 @@ const RootLayoutInner = ({ children }) => {
           className="relative isolate flex w-full flex-col pt-9"
         >
           <main className="w-full flex-auto">{children}</main>
-          {/* Footer */}
           <Footer />
         </motion.div>
       </motion.div>
@@ -207,6 +235,7 @@ const RootLayoutInner = ({ children }) => {
 
 const RootLayout = ({ children }) => {
   const pathName = usePathname();
+
   return <RootLayoutInner key={pathName}>{children}</RootLayoutInner>;
 };
 

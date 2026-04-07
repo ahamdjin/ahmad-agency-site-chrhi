@@ -34,13 +34,13 @@ const NewsletterForm = () => {
           placeholder="Email address"
           autoComplete="email"
           aria-label="Email address"
-          className="block w-full rounded-2xl border border-[var(--color-border)] bg-transparent py-4 pl-6 pr-20 text-base/6 text-[var(--color-text)] ring-4 ring-transparent transition placeholder:text-[var(--color-muted)] focus:border-[var(--color-text)] focus:outline-none focus:ring-black/5"
+          className="block w-full rounded-2xl border border-[var(--color-border)] bg-transparent py-4 pl-6 pr-20 text-base/6 text-[var(--color-text)] ring-4 ring-transparent transition placeholder:text-[var(--color-muted)] focus:border-[var(--color-accent)] focus:outline-none focus:ring-[var(--color-ring)]"
         />
         <div className="absolute inset-y-1 right-1 flex justify-end">
           <button
             type="submit"
             aria-label="Submit"
-            className="flex aspect-square h-full items-center justify-center rounded-xl bg-[var(--color-text)] text-white transition hover:bg-black"
+            className="flex aspect-square h-full items-center justify-center rounded-xl bg-[var(--color-accent)] text-[var(--color-text-inverse)] transition hover:bg-[var(--color-accent-deep)]"
           >
             <ArrowIcon className="w-4" />
           </button>
@@ -62,7 +62,7 @@ const Footer = () => {
         </div>
         <div className="mb-20 mt-24 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-t border-[var(--color-border)] pt-12">
           <Link href={"/"} aria-label="Home">
-            <Logo className="h-8" fillOnHover>
+            <Logo className="h-8">
               Ahmad Agency
             </Logo>
           </Link>

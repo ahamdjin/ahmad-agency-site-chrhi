@@ -2,35 +2,44 @@ import Container from "@/components/Container";
 import FadeIn from "@/components/FadeIn";
 import SectionIntro from "@/components/SectionIntro";
 import clsx from "clsx";
+import Link from "next/link";
 
 const systems = [
   {
     title: "AI receptionist + follow-up",
     body: "Responds fast, qualifies intent, and routes booking-ready leads to your team.",
     tag: "Speed",
+    href: "/services/ai-follow-up",
   },
   {
     title: "Review engine",
     body: "Triggers review requests at the right moment and handles gentle follow-ups to build local trust.",
     tag: "Trust",
+    href: "/services/review-management",
   },
   {
     title: "Local SEO + GBP",
     body: "Clinic pages that convert plus local signals that lift visibility where patients search.",
     tag: "Visibility",
+    href: "/services/local-seo-gbp",
   },
   {
     title: "Content + social systems",
     body: "Clinic-safe content pipelines that stay on-brand and consistent without draining staff time.",
     tag: "Consistency",
+    href: "/blog",
   },
 ];
 
-function SystemCard({ title, body, tag, className }) {
+function SystemCard({ title, body, tag, href, className }) {
+  const Component = href ? Link : "div";
+
   return (
-    <div
+    <Component
+      href={href}
       className={clsx(
-        "rounded-4xl border border-[var(--color-border)] bg-[var(--color-surface-strong)] p-7 shadow-[0_18px_60px_rgba(22,23,27,0.07)]",
+        "block rounded-4xl border border-[var(--color-border)] bg-[var(--color-surface-strong)] p-7 shadow-[0_18px_60px_rgba(22,23,27,0.07)]",
+        href && "hover:-translate-y-1 hover:border-[var(--color-accent)]",
         className
       )}
     >
@@ -43,7 +52,7 @@ function SystemCard({ title, body, tag, className }) {
         </span>
       </div>
       <p className="mt-3 text-sm leading-7 text-[var(--color-muted)]">{body}</p>
-    </div>
+    </Component>
   );
 }
 
@@ -74,35 +83,35 @@ const SystemsPreview = () => {
 
           <div className="lg:col-span-7">
             <FadeIn>
-              <div className="relative overflow-hidden rounded-4xl border border-white/10 bg-[var(--color-text)] p-8 text-white shadow-[0_30px_100px_rgba(22,23,27,0.18)]">
-                <div className="absolute inset-0 -z-10 bg-[radial-gradient(900px_500px_at_20%_10%,rgba(46,92,85,0.38),transparent_60%),radial-gradient(700px_520px_at_90%_30%,rgba(197,160,139,0.18),transparent_55%)]" />
+              <div className="relative overflow-hidden rounded-4xl border border-[var(--color-accent-border)] bg-[var(--color-accent-deep)] p-8 text-[var(--color-text-inverse)] shadow-[0_30px_100px_rgba(22,23,27,0.18)]">
+                <div className="absolute inset-0 -z-10 bg-[radial-gradient(900px_500px_at_20%_10%,rgba(240,227,217,0.08),transparent_60%),radial-gradient(700px_520px_at_90%_30%,rgba(197,160,139,0.18),transparent_55%)]" />
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-semibold tracking-[0.12em] text-white/80">
+                  <p className="text-xs font-semibold tracking-[0.12em] text-[var(--color-text-inverse-muted)]">
                     SYSTEM RUN
                   </p>
-                  <span className="rounded-full bg-white/10 px-3 py-1 text-xs text-white/80">
+                  <span className="rounded-full bg-[rgba(247,243,238,0.08)] px-3 py-1 text-xs text-[var(--color-text-inverse-muted)]">
                     Live preview
                   </span>
                 </div>
-                <div className="mt-6 grid gap-3 font-mono text-[13px] leading-6 text-white/80">
+                <div className="mt-6 grid gap-3 font-mono text-[13px] leading-6 text-[var(--color-text-inverse-muted)]">
                   <p>
-                    <span className="text-white/55">09:14:02</span> inbound lead
+                    <span className="text-[rgba(247,243,238,0.48)]">09:14:02</span> inbound lead
                     (med spa) detected
                   </p>
                   <p>
-                    <span className="text-white/55">09:14:06</span> AI replies
+                    <span className="text-[rgba(247,243,238,0.48)]">09:14:06</span> AI replies
                     with availability + pricing range guardrails
                   </p>
                   <p>
-                    <span className="text-white/55">09:14:18</span> intent
+                    <span className="text-[rgba(247,243,238,0.48)]">09:14:18</span> intent
                     qualified: consultation request
                   </p>
                   <p>
-                    <span className="text-white/55">09:14:21</span> booking link
+                    <span className="text-[rgba(247,243,238,0.48)]">09:14:21</span> booking link
                     sent, front desk notified
                   </p>
                   <p>
-                    <span className="text-white/55">09:15:10</span> review flow
+                    <span className="text-[rgba(247,243,238,0.48)]">09:15:10</span> review flow
                     queued for post-visit
                   </p>
                 </div>
@@ -115,10 +124,10 @@ const SystemsPreview = () => {
                   ].map(([k, v]) => (
                     <div
                       key={k}
-                      className="rounded-3xl border border-white/10 bg-white/5 p-4"
+                      className="rounded-3xl border border-[var(--color-accent-border)] bg-[rgba(247,243,238,0.05)] p-4"
                     >
-                      <p className="text-xs text-white/60">{k}</p>
-                      <p className="mt-2 text-sm font-semibold text-white">
+                      <p className="text-xs text-[rgba(247,243,238,0.56)]">{k}</p>
+                      <p className="mt-2 text-sm font-semibold text-[var(--color-text-inverse)]">
                         {v}
                       </p>
                     </div>
@@ -134,4 +143,3 @@ const SystemsPreview = () => {
 };
 
 export default SystemsPreview;
-

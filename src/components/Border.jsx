@@ -13,7 +13,7 @@ const Border = ({
         className,
         "relative before:absolute after:absolute",
         invert
-          ? "before:bg-white after:bg-white/10"
+          ? "before:bg-[var(--color-text-inverse)] after:bg-[var(--color-accent-border)]"
           : "before:bg-[var(--color-text)] after:bg-[color:var(--color-border)]",
         position === "top" &&
           "before:left-0 before:top-0 before:h-px before:w-6 after:left-8 after:right-0 after:top-0 after:h-px",

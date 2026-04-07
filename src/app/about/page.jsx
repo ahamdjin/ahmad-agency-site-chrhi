@@ -3,7 +3,15 @@ import Container from "@/components/Container";
 import Cultures from "@/components/Cultures";
 import PageIntro from "@/components/PageIntro";
 import { StatList, StatListItem } from "@/components/StatList";
+import { constructMetadata } from "@/config/site";
 import React from "react";
+
+export const metadata = constructMetadata({
+  title: "About",
+  description:
+    "Why Ahmad Agency focuses on aesthetic, elective, and trust-led clinic growth systems.",
+  canonical: "/about",
+});
 
 const AboutPage = () => {
   return (

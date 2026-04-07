@@ -27,7 +27,7 @@ const SocialMedia = ({ className, invert = false }) => {
       role="list"
       className={clsx(
         "flex gap-x-10",
-        invert ? "text-white" : "text-[var(--color-text)]",
+        invert ? "text-[var(--color-text-inverse)]" : "text-[var(--color-text)]",
         className
       )}
     >
@@ -38,7 +38,9 @@ const SocialMedia = ({ className, invert = false }) => {
             aria-label={item.title}
             className={clsx(
               "transition",
-              invert ? "hover:text-neutral-200" : "hover:text-[var(--color-accent)]"
+              invert
+                ? "hover:text-[var(--color-warm-soft)]"
+                : "hover:text-[var(--color-accent)]"
             )}
           >
             <item.icon className="h-6 w-6 fill-current" />

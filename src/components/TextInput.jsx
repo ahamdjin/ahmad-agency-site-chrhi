@@ -9,7 +9,7 @@ const TextInput = ({ label, ...props }) => {
         id={id}
         {...props}
         placeholder=" "
-        className="peer block w-full border border-[var(--color-border)] bg-transparent px-6 pb-4 pt-12 text-base/6 text-[var(--color-text)] ring-4 ring-transparent transition focus:border-[var(--color-accent)] focus:outline-none focus:ring-black/5 group-first:rounded-t-2xl group-last:rounded-b-2xl"
+        className="peer block w-full border border-[var(--color-border)] bg-transparent px-6 pb-4 pt-12 text-base/6 text-[var(--color-text)] ring-4 ring-transparent transition focus:border-[var(--color-accent)] focus:outline-none focus:ring-[var(--color-ring)] group-first:rounded-t-2xl group-last:rounded-b-2xl"
       />
       <label
         htmlFor={id}

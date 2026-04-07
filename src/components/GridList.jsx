@@ -24,7 +24,7 @@ export function GridListItem({ title, children, className, invert = false }) {
       className={clsx(
         "text-base",
         invert
-          ? "text-neutral-300 before:bg-white after:bg-white/10"
+          ? "text-[var(--color-text-inverse-muted)] before:bg-[var(--color-text-inverse)] after:bg-[var(--color-accent-border)]"
           : "text-[var(--color-muted)] before:bg-[var(--color-text)] after:bg-[var(--color-border)]",
         className
       )}
@@ -34,7 +34,9 @@ export function GridListItem({ title, children, className, invert = false }) {
           <strong
             className={clsx(
               "font-semibold",
-              invert ? "text-white" : "text-[var(--color-text)]"
+              invert
+                ? "text-[var(--color-text-inverse)]"
+                : "text-[var(--color-text)]"
             )}
           >
             {title}.
