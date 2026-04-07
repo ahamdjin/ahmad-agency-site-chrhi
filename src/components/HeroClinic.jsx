@@ -7,11 +7,6 @@ import imageWaiting from "@/images/clinic/clinic-waiting.jpg";
 const HeroClinic = () => {
   return (
     <section className="relative left-1/2 w-screen -translate-x-1/2 overflow-x-clip">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[var(--color-surface)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(1000px_520px_at_35%_10%,rgba(46,92,85,0.14),transparent_62%),radial-gradient(900px_560px_at_82%_30%,rgba(197,160,139,0.14),transparent_60%)]" />
-      </div>
-
       <div className="pointer-events-none absolute right-0 top-0 hidden h-full w-[50%] lg:block">
         <div className="absolute inset-y-16 left-0 right-[2vw] overflow-hidden rounded-[48px] border border-[var(--color-border)] bg-[var(--color-surface-strong)] shadow-[0_38px_140px_var(--color-shadow)]">
           <Image

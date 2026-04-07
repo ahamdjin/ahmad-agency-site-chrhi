@@ -107,13 +107,14 @@ const Navigation = () => {
   );
 };
 
-const RootLayoutInner = ({ children }) => {
+const RootLayoutInner = ({ children, pathName }) => {
   const panelId = useId();
   const [expanded, setExpanded] = useState(false);
   const openRef = useRef();
   const closeRef = useRef();
   const navRef = useRef();
   const shouldReduceMotion = useReducedMotion();
+  const isHome = pathName === "/";
 
   useEffect(() => {
     function onClick(event) {
@@ -133,12 +134,11 @@ const RootLayoutInner = ({ children }) => {
     <MotionConfig transition={shouldReduceMotion ? { duration: 0 } : undefined}>
       <header>
         <div
-          className="absolute left-0 right-0 top-0 z-40 pt-8"
+          className="absolute left-0 right-0 top-2 z-40 pt-14"
           aria-hidden={expanded ? "true" : undefined}
           inert={expanded ? "" : undefined}
         >
           <Header
-            invert
             panelId={panelId}
             icon={HiMenuAlt4}
             toggleRef={openRef}
@@ -219,11 +219,22 @@ const RootLayoutInner = ({ children }) => {
       </header>
       <motion.div
         layout
-        className="relative flex flex-auto bg-[var(--color-accent-deep)] px-1 pt-24"
+        style={{ borderTopLeftRadius: 40, borderTopRightRadius: 40 }}
+        className="relative flex flex-auto overflow-hidden bg-[var(--color-accent-deep)] pt-14"
       >
         <motion.div
           layout
-          className="relative isolate flex w-full flex-col overflow-hidden rounded-t-[40px] bg-[var(--color-surface)] pt-9"
+          className={clsx(
+            "relative isolate flex w-full flex-col overflow-hidden rounded-t-[40px] bg-[var(--color-surface)] pt-9"
+          )}
+          style={
+            isHome
+              ? {
+                  background:
+                    "radial-gradient(1000px 520px at 35% 10%, rgba(46, 92, 85, 0.14), transparent 62%), radial-gradient(900px 560px at 82% 30%, rgba(197, 160, 139, 0.14), transparent 60%), var(--color-surface)",
+                }
+              : undefined
+          }
         >
           <main className="w-full flex-auto">{children}</main>
           <Footer />
@@ -236,7 +247,11 @@ const RootLayoutInner = ({ children }) => {
 const RootLayout = ({ children }) => {
   const pathName = usePathname();
 
-  return <RootLayoutInner key={pathName}>{children}</RootLayoutInner>;
+  return (
+    <RootLayoutInner key={pathName} pathName={pathName}>
+      {children}
+    </RootLayoutInner>
+  );
 };
 
 export default RootLayout;
