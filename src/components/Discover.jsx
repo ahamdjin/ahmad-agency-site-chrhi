@@ -1,11 +1,11 @@
 import React from "react";
 import Section from "./Section";
-import imageWhiteboard from "@/images/whiteboard.jpg";
+import imageConsultation from "@/images/clinic/clinic-consultation.jpg";
 import { TagList, TagListItem } from "./TagList";
 
 const Discover = () => {
   return (
-    <Section title="Audit" image={{ src: imageWhiteboard, shape: 1 }}>
+    <Section title="Audit" image={{ src: imageConsultation, shape: 1 }}>
       <div className="space-y-6 text-base text-[var(--color-muted)]">
         <p>
           We start with the full patient journey: first impression, speed to

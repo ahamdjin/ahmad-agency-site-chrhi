@@ -14,6 +14,21 @@
   --color-warm-soft: #f0e3d9;
 }
 
+body {
+  background:
+    radial-gradient(
+      1000px 520px at 18% -10%,
+      rgba(46, 92, 85, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 560px at 82% 14%,
+      rgba(197, 160, 139, 0.12),
+      transparent 58%
+    ),
+    var(--color-canvas);
+}
+
 ::selection {
   background: var(--color-accent-soft);
 }

@@ -1,11 +1,11 @@
 import React from "react";
 import Section from "./Section";
-import imageLaptop from "@/images/laptop.jpg";
+import imageTreatment from "@/images/clinic/clinic-treatment-room.jpg";
 import Blockquote from "./Blockquote";
 
 const Build = () => {
   return (
-    <Section title="Implement" image={{ src: imageLaptop, shape: 2 }}>
+    <Section title="Implement" image={{ src: imageTreatment, shape: 2 }}>
       <div className="space-y-6 text-base text-[var(--color-muted)]">
         <p>
           We ship the foundations first: a premium website, clean treatment

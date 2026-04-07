@@ -1,11 +1,11 @@
 import React from "react";
 import Section from "./Section";
-import imageMeeting from "@/images/meeting.jpg";
+import imageWaiting from "@/images/clinic/clinic-waiting.jpg";
 import List, { ListItem } from "./List";
 
 const Deliver = () => {
   return (
-    <Section title="Optimize" image={{ src: imageMeeting, shape: 1 }}>
+    <Section title="Optimize" image={{ src: imageWaiting, shape: 1 }}>
       <div className="space-y-6 text-base text-[var(--color-muted)]">
         <p>
           Launch is the starting line. We monitor what patients do, what staff
